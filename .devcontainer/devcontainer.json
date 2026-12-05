@@ -1,0 +1,38 @@
+{
+  "name": "Laravel Latest Playground",
+  "image": "mcr.microsoft.com/devcontainers/php:8.4",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "22"
+    }
+  },
+  "onCreateCommand": "bash .devcontainer/setup.sh",
+  "postAttachCommand": {
+    "Laravel Server": "cd playground && php artisan serve --host=0.0.0.0 --port=8000"
+  },
+  "forwardPorts": [8000],
+  "portsAttributes": {
+    "8000": {
+      "label": "Laravel App",
+      "onAutoForward": "openBrowser"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "laravel.vscode-laravel",
+        "shufo.vscode-blade-formatter",
+        "open-southeners.laravel-pint",
+        "MehediDracula.php-namespace-resolver",
+        "qwtel.sqlite-viewer",
+        "bradlc.vscode-tailwindcss"
+      ]
+    },
+    "codespaces": {
+      "openFiles": [
+        "README.md",
+        "playground/routes/web.php"
+      ]
+    }
+  }
+}
